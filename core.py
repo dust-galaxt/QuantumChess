@@ -32,9 +32,7 @@ class GameManager:
             result = avalible
         else:
             result = list(set.intersection(*(map(set, moves_by_board)))) if moves_by_board else []
-        print(avalible)
 
-        print(result)
         if len(result) == 0:
             if self.boards[0].turn:
                 self.mate = 1
