@@ -140,7 +140,7 @@ def draw_board(board):
             piece = board[x][y][0]
             pieces_list = {"p": ("Pictures/ChessPieces/wP.png", 22),
                            "k": ("Pictures/ChessPieces/wK.png", 12),
-                           "b": ("Pictures/ChessPieces/wB.png", 14),
+                           "b": ("Pictures/ChessPieces/wB.png", 27),
                            "q": ("Pictures/ChessPieces/wQ.png", 9),
                            "n": ("Pictures/ChessPieces/wN.png", 13),
                            "r": ("Pictures/ChessPieces/wR.png", 19)}
@@ -176,7 +176,7 @@ def convert_color(im, val, color, first_pix):
         new_color = (0, 149, 182)
         soft_color = (173, 216, 230)
 
-    for x in range(box[0], box[2]):
+    for x in range(0, box[2]):
         for y in range(box[1], box[3]):
             if pix[x, y] == target_color:
                 pix[x, y] = new_color
