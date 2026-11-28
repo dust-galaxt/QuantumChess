@@ -14,17 +14,27 @@ class GameManager:
         self.mate = 0
 
     def get_save_king_moves(self):
+        is_checked = False
         avalible = []
-        disavalibe = []
+        moves_by_board = []
         for b in self.boards:
+            if b.is_check():
+                is_checked = True
+            temp_moves_to_board = []
             for tm in b.legal_moves:
                 move = b.uci(tm)
-                if not b.is_into_check(tm):
-                    avalible.append(move)
-                else:
-                    disavalibe.append(move)
+                avalible.append(move)
+                temp_moves_to_board.append(move)
+            moves_by_board.append(temp_moves_to_board)
 
-        result = list(set(avalible) ^ set(disavalibe))
+        result = []
+        if not is_checked:
+            result = avalible
+        else:
+            result = list(set.intersection(*(map(set, moves_by_board)))) if moves_by_board else []
+        print(avalible)
+
+        print(result)
         if len(result) == 0:
             if self.boards[0].turn:
                 self.mate = 1
@@ -100,7 +110,7 @@ class GameManager:
                                                                                                            b.legal_moves
                                                                                                            if
                                                                                                            b.is_capture(
-                                                                                                                   move)]] and move[
+                                                                                                               move)]] and move[
                             2::] == second_move[0:2] and second_move in [move for move in self.get_save_king_moves()]:
                             b.push_uci(second_move)
                         else:
